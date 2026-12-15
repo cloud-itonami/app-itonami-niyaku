@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-niyaku
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.niyakucargohandling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-niyaku")
+  (:iri-base "https://itonami.cloud/ns/niyaku-cargo-handling#")
+
+  (class :niyaku-cargo-handling/StowagePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/planId)
+    (:required [:niyaku-cargo-handling/planId :niyaku-cargo-handling/vesselId :niyaku-cargo-handling/totalWeightTonnes :niyaku-cargo-handling/antiSwayEnabled :niyaku-cargo-handling/bayCount])
+    (:invariant "totalWeightTonnes <= vesselMaxDeadweight AND antiSwayEnabled implies antiSwayForceLimit >= 0")
+    (:meaning "Enforces that no stowage plan exceeds the vessel's maximum deadweight capacity and that anti-sway parameters are within safe limits."))
+
+  (class :niyaku-cargo-handling/CraneCycle
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/cycleId)
+    (:required [:niyaku-cargo-handling/cycleId :niyaku-cargo-handling/craneId :niyaku-cargo-handling/containerId :niyaku-cargo-handling/hoistHeightMeters :niyaku-cargo-handling/cycleDurationSeconds :niyaku-cargo-handling/completedAt :niyaku-cargo-handling/planId :niyaku-cargo-handling/allocationId])
+    (:invariant "hoistHeightMeters <= craneMaxHoist AND cycleDurationSeconds <= craneMaxCycleDuration")
+    (:meaning "Guards that crane cycle operations remain within the physical and regulatory safety envelope defined by the terminal."))
+
+  (class :niyaku-cargo-handling/AgvTransfer
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/transferId)
+    (:required [:niyaku-cargo-handling/transferId :niyaku-cargo-handling/agvId :niyaku-cargo-handling/sourceBlock :niyaku-cargo-handling/destinationBlock :niyaku-cargo-handling/payloadWeightKg :niyaku-cargo-handling/transferCompleted :niyaku-cargo-handling/cycleId])
+    (:invariant "totalCo2Tonnes <= regulatoryLimit OR auditPassed == false triggers remediation")
+    (:meaning "Ensures that emissions audits meet regulatory thresholds and that any non-compliant audit triggers remediation workflow."))
+
+  (class :niyaku-cargo-handling/EmissionsAudit
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/auditId)
+    (:required [:niyaku-cargo-handling/auditId :niyaku-cargo-handling/reportingPeriodStart :niyaku-cargo-handling/reportingPeriodEnd :niyaku-cargo-handling/totalCo2Tonnes :niyaku-cargo-handling/energyConsumedKwh :niyaku-cargo-handling/auditPassed :niyaku-cargo-handling/transferId])
+    (:invariant "didIdentifier matches authorized DID registry AND signatureAlgorithm is in approved set")
+    (:meaning "Validates that manifest attestations are cryptographically sound and issued by an authorized DID entity."))
+
+  (class :niyaku-cargo-handling/ManifestAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/attestationId)
+    (:required [:niyaku-cargo-handling/attestationId :niyaku-cargo-handling/manifestId :niyaku-cargo-handling/didIdentifier :niyaku-cargo-handling/signatureAlgorithm :niyaku-cargo-handling/attestedAt :niyaku-cargo-handling/verified :niyaku-cargo-handling/planId])
+    (:invariant "no two active allocations share the same berthCode AND departureTime > arrivalTime")
+    (:meaning "Prevents overlapping berth allocations and ensures vessel scheduling respects terminal capacity constraints."))
+
+  (class :niyaku-cargo-handling/BerthAllocation
+    (:extends [:kotoba/Resource])
+    (:implements [:niyaku-cargo-handling/DomainGovernedArtifact])
+    (:primary-key :niyaku-cargo-handling/allocationId)
+    (:required [:niyaku-cargo-handling/allocationId :niyaku-cargo-handling/vesselId :niyaku-cargo-handling/berthCode :niyaku-cargo-handling/arrivalTime :niyaku-cargo-handling/departureTime :niyaku-cargo-handling/allocationActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record assigning a vessel to a specific berth at the terminal, coordinating arrival and departure scheduling."))
+
+  (relation :niyaku-cargo-handling/planCoversCycle
+    (:from :niyaku-cargo-handling/StowagePlan)
+    (:to :niyaku-cargo-handling/CraneCycle)
+    (:foreign-key :niyaku-cargo-handling/planId))
+
+  (relation :niyaku-cargo-handling/cycleMovesContainer
+    (:from :niyaku-cargo-handling/CraneCycle)
+    (:to :niyaku-cargo-handling/AgvTransfer)
+    (:foreign-key :niyaku-cargo-handling/cycleId))
+
+  (relation :niyaku-cargo-handling/transferFeedsAudit
+    (:from :niyaku-cargo-handling/AgvTransfer)
+    (:to :niyaku-cargo-handling/EmissionsAudit)
+    (:foreign-key :niyaku-cargo-handling/transferId))
+
+  (relation :niyaku-cargo-handling/allocationHostsCycle
+    (:from :niyaku-cargo-handling/BerthAllocation)
+    (:to :niyaku-cargo-handling/CraneCycle)
+    (:foreign-key :niyaku-cargo-handling/allocationId))
+
+  (relation :niyaku-cargo-handling/planAttestedByManifest
+    (:from :niyaku-cargo-handling/StowagePlan)
+    (:to :niyaku-cargo-handling/ManifestAttestation)
+    (:foreign-key :niyaku-cargo-handling/planId))
+
+  (action :niyaku-cargo-handling/generate-stowage-plan
+    (:target :niyaku-cargo-handling/StowagePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a new stowage plan for a vessel based on cargo inventory, weight distribution, and anti-sway constraints."))
+
+  (action :niyaku-cargo-handling/complete-crane-cycle
+    (:target :niyaku-cargo-handling/CraneCycle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a crane cycle as completed and records final hoist height, duration, and container placement."))
+
+  (action :niyaku-cargo-handling/dispatch-agv-transfer
+    (:target :niyaku-cargo-handling/AgvTransfer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates an AGV transfer between yard blocks and assigns an available vehicle."))
+
+  (action :niyaku-cargo-handling/close-emissions-audit
+    (:target :niyaku-cargo-handling/EmissionsAudit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes an emissions audit by computing totals and determining compliance pass/fail."))
+
+  (action :niyaku-cargo-handling/issue-manifest-attestation
+    (:target :niyaku-cargo-handling/ManifestAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a cryptographic attestation for a cargo manifest using the operator's DID identity."))
+
+  (action :niyaku-cargo-handling/activate-berth-allocation
+    (:target :niyaku-cargo-handling/BerthAllocation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling."))
+
+)
