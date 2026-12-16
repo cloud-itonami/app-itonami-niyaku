@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CraneCycle } from './CraneCycle.js';
 import type { ManifestAttestation } from './ManifestAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +20,42 @@ import type {
 
 export namespace StowagePlan {
   export type PropertyKeys =
-    | 'antiSwayEnabled'
-    | 'bayCount'
+    | 'antiSwayRequired'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'planId'
+    | 'ontologyVerificationState'
+    | 'planVersion'
+    | 'repositoryAnchorId'
     | 'totalWeightTonnes'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vesselId';
+    | 'vesselCallId';
 
   export interface Links {
-    readonly attestations: ManifestAttestation.ObjectSet;
-    readonly coveredCycles: CraneCycle.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly craneCycles: CraneCycle.ObjectSet;
+    readonly manifestAttestations: ManifestAttestation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AntiSwayEnabled'
+     *   display name: 'AntiSwayRequired'
      */
-    readonly antiSwayEnabled: $PropType['boolean'] | undefined;
+    readonly antiSwayRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BayCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bayCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +71,21 @@ export namespace StowagePlan {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +95,21 @@ export namespace StowagePlan {
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlanVersion'
+     */
+    readonly planVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +131,9 @@ export namespace StowagePlan {
     /**
      *   property status: active
      *
-     *   display name: 'VesselId'
+     *   display name: 'VesselCallId'
      */
-    readonly vesselId: $PropType['string'] | undefined;
+    readonly vesselCallId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,16 +155,16 @@ export interface StowagePlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StowagePlan';
-  primaryKeyApiName: 'planId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StowagePlan.ObjectSet;
     props: StowagePlan.Props;
     linksType: StowagePlan.Links;
     strictProps: StowagePlan.StrictProps;
-    requiredProps: 'planId';
+    requiredProps: 'entityId';
     apiName: 'StowagePlan';
-    description: "A computed plan for arranging cargo within a vessel's hold, including weight distribution, anti-sway parameters, and bay assignments.";
+    description: 'A computed stowage plan for a vessel call, encoding container-to-bay assignments, weight distribution, and anti-sway lashing requirements.';
     displayName: 'Stowage Plan';
     icon: {
       type: 'blueprint';
@@ -141,31 +173,33 @@ export interface StowagePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<ManifestAttestation, true>;
-      coveredCycles: $ObjectMetadata.Link<CraneCycle, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      craneCycles: $ObjectMetadata.Link<CraneCycle, true>;
+      manifestAttestations: $ObjectMetadata.Link<ManifestAttestation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'planId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AntiSwayEnabled'
+       *   display name: 'AntiSwayRequired'
        */
-      antiSwayEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      antiSwayRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BayCount'
+       *   display name: 'CanonicalTargetId'
        */
-      bayCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,9 +215,21 @@ export interface StowagePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +239,21 @@ export interface StowagePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'OntologyVerificationState'
        */
-      planId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlanVersion'
+       */
+      planVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,13 +275,13 @@ export interface StowagePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VesselId'
+       *   display name: 'VesselCallId'
        */
-      vesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      vesselCallId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.StowagePlan';
     status: 'ACTIVE';
-    titleProperty: 'planId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +291,7 @@ export const StowagePlan = {
   type: 'object',
   apiName: 'StowagePlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'planId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StowagePlan',

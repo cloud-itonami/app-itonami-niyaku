@@ -11,28 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateBerthAllocation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allocationActive: {
-      displayName: 'AllocationActive';
+    allocationWindowEnd: {
+      displayName: 'AllocationWindowEnd';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    allocationId: {
-      displayName: 'AllocationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    arrivalTime: {
-      displayName: 'ArrivalTime';
+    allocationWindowStart: {
+      displayName: 'AllocationWindowStart';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    berthCode: {
-      displayName: 'BerthCode';
+    berthSlot: {
+      displayName: 'BerthSlot';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,17 +41,17 @@ export namespace activateBerthAllocation {
       nullable: false;
       type: 'timestamp';
     };
-    departureTime: {
-      displayName: 'DepartureTime';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -63,6 +63,24 @@ export namespace activateBerthAllocation {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,8 +95,8 @@ export namespace activateBerthAllocation {
       nullable: false;
       type: 'string';
     };
-    vesselId: {
-      displayName: 'VesselId';
+    vesselImoNumber: {
+      displayName: 'VesselImoNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,38 +104,44 @@ export namespace activateBerthAllocation {
   };
 
   /**
-   * Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.
+   * Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.
    */
   export interface Params {
-    readonly allocationActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly allocationWindowEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly allocationId: ActionParam.PrimitiveType<'string'>;
+    readonly allocationWindowStart: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly arrivalTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly berthSlot: ActionParam.PrimitiveType<'string'>;
 
-    readonly berthCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly departureTime?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly vesselId: ActionParam.PrimitiveType<'string'>;
+    readonly vesselImoNumber: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.
+     * Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateBerthAllocation.Params,
@@ -132,29 +156,32 @@ export namespace activateBerthAllocation {
 }
 
 /**
- * Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.
+ * Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [allocationActive]
- * @param {ActionParam.PrimitiveType<"string">} allocationId
- * @param {ActionParam.PrimitiveType<"timestamp">} arrivalTime
- * @param {ActionParam.PrimitiveType<"string">} berthCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [allocationWindowEnd]
+ * @param {ActionParam.PrimitiveType<"timestamp">} allocationWindowStart
+ * @param {ActionParam.PrimitiveType<"string">} berthSlot
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [departureTime]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vesselId
+ * @param {ActionParam.PrimitiveType<"string">} vesselImoNumber
  */
 export interface activateBerthAllocation extends ActionDefinition<activateBerthAllocation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateBerthAllocation';
-    description: 'Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.';
+    description: 'Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.';
     displayName: 'Activate Berth Allocation';
     modifiedEntities: {
       BerthAllocation: {

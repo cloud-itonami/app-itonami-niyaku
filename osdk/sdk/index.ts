@@ -16,7 +16,9 @@ export {
   BerthAllocation,
   CraneCycle,
   EmissionsAudit,
+  RepositoryAnchor,
   ManifestAttestation,
+  SekaiShushuDomain,
   StowagePlan,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

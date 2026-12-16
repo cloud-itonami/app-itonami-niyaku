@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeCraneCycle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allocationId: {
-      displayName: 'AllocationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,8 +23,8 @@ export namespace completeCraneCycle {
       nullable: true;
       type: 'timestamp';
     };
-    containerId: {
-      displayName: 'ContainerId';
+    containerIsoCode: {
+      displayName: 'ContainerIsoCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -44,20 +44,20 @@ export namespace completeCraneCycle {
     cycleDurationSeconds: {
       displayName: 'CycleDurationSeconds';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    cycleId: {
-      displayName: 'CycleId';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,14 +71,20 @@ export namespace completeCraneCycle {
       nullable: false;
       type: 'string';
     };
-    hoistHeightMeters: {
-      displayName: 'HoistHeightMeters';
+    movementDirection: {
+      displayName: 'MovementDirection';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,32 +104,34 @@ export namespace completeCraneCycle {
   };
 
   /**
-   * Marks a crane cycle as completed and records final hoist height, duration, and container placement.
+   * Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.
    */
   export interface Params {
-    readonly allocationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly containerId: ActionParam.PrimitiveType<'string'>;
+    readonly containerIsoCode: ActionParam.PrimitiveType<'string'>;
 
     readonly craneId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cycleDurationSeconds?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly cycleId: ActionParam.PrimitiveType<'string'>;
+    readonly cycleDurationSeconds: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hoistHeightMeters: ActionParam.PrimitiveType<'double'>;
+    readonly movementDirection?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace completeCraneCycle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a crane cycle as completed and records final hoist height, duration, and container placement.
+     * Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeCraneCycle.Params,
@@ -148,31 +156,32 @@ export namespace completeCraneCycle {
 }
 
 /**
- * Marks a crane cycle as completed and records final hoist height, duration, and container placement.
+ * Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [allocationId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
- * @param {ActionParam.PrimitiveType<"string">} containerId
+ * @param {ActionParam.PrimitiveType<"string">} containerIsoCode
  * @param {ActionParam.PrimitiveType<"string">} craneId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [cycleDurationSeconds]
- * @param {ActionParam.PrimitiveType<"string">} cycleId
+ * @param {ActionParam.PrimitiveType<"integer">} cycleDurationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} hoistHeightMeters
- * @param {ActionParam.PrimitiveType<"string">} [planId]
+ * @param {ActionParam.PrimitiveType<"string">} [movementDirection]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeCraneCycle extends ActionDefinition<completeCraneCycle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeCraneCycle';
-    description: 'Marks a crane cycle as completed and records final hoist height, duration, and container placement.';
+    description: 'Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.';
     displayName: 'Complete Crane Cycle';
     modifiedEntities: {
       CraneCycle: {

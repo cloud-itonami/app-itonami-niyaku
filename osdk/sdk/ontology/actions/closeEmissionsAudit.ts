@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeEmissionsAudit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditId: {
-      displayName: 'AuditId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    auditPassed: {
-      displayName: 'AuditPassed';
+    auditClosedAt: {
+      displayName: 'AuditClosedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,11 +35,11 @@ export namespace closeEmissionsAudit {
       nullable: false;
       type: 'boolean';
     };
-    energyConsumedKwh: {
-      displayName: 'EnergyConsumedKwh';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'double';
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -51,6 +51,18 @@ export namespace closeEmissionsAudit {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    greenCrossCompliant: {
+      displayName: 'GreenCrossCompliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     reportingPeriodEnd: {
@@ -65,17 +77,17 @@ export namespace closeEmissionsAudit {
       nullable: false;
       type: 'timestamp';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     totalCo2Tonnes: {
       displayName: 'TotalCo2Tonnes';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    transferId: {
-      displayName: 'TransferId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace closeEmissionsAudit {
   };
 
   /**
-   * Finalizes an emissions audit by computing totals and determining compliance pass/fail.
+   * Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.
    */
   export interface Params {
-    readonly auditId: ActionParam.PrimitiveType<'string'>;
+    readonly auditClosedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly auditPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly energyConsumedKwh?: ActionParam.PrimitiveType<'double'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly greenCrossCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly reportingPeriodEnd: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly reportingPeriodStart: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly totalCo2Tonnes: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transferId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly totalCo2Tonnes: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace closeEmissionsAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes an emissions audit by computing totals and determining compliance pass/fail.
+     * Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeEmissionsAudit.Params,
@@ -140,30 +156,32 @@ export namespace closeEmissionsAudit {
 }
 
 /**
- * Finalizes an emissions audit by computing totals and determining compliance pass/fail.
+ * Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} auditId
- * @param {ActionParam.PrimitiveType<"boolean">} [auditPassed]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [auditClosedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} [energyConsumedKwh]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [greenCrossCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} reportingPeriodEnd
  * @param {ActionParam.PrimitiveType<"timestamp">} reportingPeriodStart
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalCo2Tonnes
- * @param {ActionParam.PrimitiveType<"string">} [transferId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeEmissionsAudit extends ActionDefinition<closeEmissionsAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeEmissionsAudit';
-    description: 'Finalizes an emissions audit by computing totals and determining compliance pass/fail.';
+    description: 'Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.';
     displayName: 'Close Emissions Audit';
     modifiedEntities: {
       EmissionsAudit: {

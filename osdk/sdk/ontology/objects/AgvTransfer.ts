@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CraneCycle } from './CraneCycle.js';
-import type { EmissionsAudit } from './EmissionsAudit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +17,39 @@ import type {
 
 export namespace AgvTransfer {
   export type PropertyKeys =
-    | 'agvId'
+    | 'agvFleetId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cycleId'
-    | 'destinationBlock'
+    | 'destinationStack'
+    | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'payloadWeightKg'
-    | 'sourceBlock'
-    | 'transferCompleted'
-    | 'transferId'
+    | 'ontologyVerificationState'
+    | 'originStack'
+    | 'repositoryAnchorId'
+    | 'transferWeightTonnes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingTransfers: EmissionsAudit.ObjectSet;
-    readonly originatingCycle: $SingleLinkAccessor<CraneCycle>;
+    readonly craneCycle: $SingleLinkAccessor<CraneCycle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgvId'
+     *   display name: 'AgvFleetId'
      */
-    readonly agvId: $PropType['string'] | undefined;
+    readonly agvFleetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,21 +59,27 @@ export namespace AgvTransfer {
     /**
      *   property status: active
      *
-     *   display name: 'CycleId'
+     *   display name: 'DestinationStack'
      */
-    readonly cycleId: $PropType['string'] | undefined;
+    readonly destinationStack: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationBlock'
+     *   display name: 'DispatchedAt'
      */
-    readonly destinationBlock: $PropType['string'] | undefined;
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +95,27 @@ export namespace AgvTransfer {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadWeightKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadWeightKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceBlock'
+     *   display name: 'OriginStack'
      */
-    readonly sourceBlock: $PropType['string'] | undefined;
+    readonly originStack: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferCompleted'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly transferCompleted: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferId'
+     *   display name: 'TransferWeightTonnes'
      */
-    readonly transferId: $PropType['string'];
+    readonly transferWeightTonnes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +149,16 @@ export interface AgvTransfer extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AgvTransfer';
-  primaryKeyApiName: 'transferId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AgvTransfer.ObjectSet;
     props: AgvTransfer.Props;
     linksType: AgvTransfer.Links;
     strictProps: AgvTransfer.StrictProps;
-    requiredProps: 'transferId';
+    requiredProps: 'entityId';
     apiName: 'AgvTransfer';
-    description: 'An automated guided vehicle transfer record tracking movement of containers between yard blocks and berth allocation.';
+    description: 'An automated guided vehicle transfer record tracking container movement between yard stacks and quay-side buffer zones.';
     displayName: 'AGV Transfer';
     icon: {
       type: 'blueprint';
@@ -155,25 +167,30 @@ export interface AgvTransfer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingTransfers: $ObjectMetadata.Link<EmissionsAudit, true>;
-      originatingCycle: $ObjectMetadata.Link<CraneCycle, false>;
+      craneCycle: $ObjectMetadata.Link<CraneCycle, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'transferId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgvId'
+       *   display name: 'AgvFleetId'
        */
-      agvId: $PropertyDef<'string', 'nullable', 'single'>;
+      agvFleetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,21 +200,27 @@ export interface AgvTransfer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CycleId'
+       *   display name: 'DestinationStack'
        */
-      cycleId: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationStack: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DestinationBlock'
+       *   display name: 'DispatchedAt'
        */
-      destinationBlock: $PropertyDef<'string', 'nullable', 'single'>;
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +236,27 @@ export interface AgvTransfer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadWeightKg'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceBlock'
+       *   display name: 'OriginStack'
        */
-      sourceBlock: $PropertyDef<'string', 'nullable', 'single'>;
+      originStack: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferCompleted'
+       *   display name: 'RepositoryAnchorId'
        */
-      transferCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferId'
+       *   display name: 'TransferWeightTonnes'
        */
-      transferId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      transferWeightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +272,7 @@ export interface AgvTransfer extends $ObjectTypeDefinition {
     };
     rid: 'ri.AgvTransfer';
     status: 'ACTIVE';
-    titleProperty: 'transferId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +282,7 @@ export const AgvTransfer = {
   type: 'object',
   apiName: 'AgvTransfer',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'transferId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AgvTransfer',

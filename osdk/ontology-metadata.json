@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-berth-allocation": {
       "apiName": "activate-berth-allocation",
-      "description": "Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.",
+      "description": "Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.",
       "displayName": "Activate Berth Allocation",
       "operations": [
         {
@@ -11,40 +11,40 @@
         }
       ],
       "parameters": {
-        "allocationActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AllocationActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "allocationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AllocationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "arrivalTime": {
+        "allocationWindowEnd": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ArrivalTime",
+          "displayName": "AllocationWindowEnd",
+          "required": false,
+          "typeClasses": []
+        },
+        "allocationWindowStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AllocationWindowStart",
           "required": true,
           "typeClasses": []
         },
-        "berthCode": {
+        "berthSlot": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BerthCode",
+          "displayName": "BerthSlot",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -56,21 +56,21 @@
           "required": true,
           "typeClasses": []
         },
-        "departureTime": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DepartureTime",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -135,6 +135,33 @@
               }
             }
           }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -154,12 +181,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vesselId": {
+        "vesselImoNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VesselId",
+          "displayName": "VesselImoNumber",
           "required": true,
           "typeClasses": []
         }
@@ -169,7 +196,7 @@
     },
     "close-emissions-audit": {
       "apiName": "close-emissions-audit",
-      "description": "Finalizes an emissions audit by computing totals and determining compliance pass/fail.",
+      "description": "Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.",
       "displayName": "Close Emissions Audit",
       "operations": [
         {
@@ -178,21 +205,21 @@
         }
       ],
       "parameters": {
-        "auditId": {
+        "auditClosedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AuditClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AuditId",
-          "required": true,
-          "typeClasses": []
-        },
-        "auditPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AuditPassed",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -214,13 +241,13 @@
           "required": true,
           "typeClasses": []
         },
-        "energyConsumedKwh": {
+        "entityId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EnergyConsumedKwh",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -285,6 +312,24 @@
             }
           }
         },
+        "greenCrossCompliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "GreenCrossCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "reportingPeriodEnd": {
           "dataType": {
             "type": "timestamp"
@@ -303,6 +348,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "totalCo2Tonnes": {
           "dataType": {
             "type": "double"
@@ -310,15 +364,6 @@
           "description": "",
           "displayName": "TotalCo2Tonnes",
           "required": true,
-          "typeClasses": []
-        },
-        "transferId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TransferId",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +390,7 @@
     },
     "complete-crane-cycle": {
       "apiName": "complete-crane-cycle",
-      "description": "Marks a crane cycle as completed and records final hoist height, duration, and container placement.",
+      "description": "Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.",
       "displayName": "Complete Crane Cycle",
       "operations": [
         {
@@ -354,12 +399,12 @@
         }
       ],
       "parameters": {
-        "allocationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AllocationId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -372,12 +417,12 @@
           "required": false,
           "typeClasses": []
         },
-        "containerId": {
+        "containerIsoCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContainerId",
+          "displayName": "ContainerIsoCode",
           "required": true,
           "typeClasses": []
         },
@@ -405,15 +450,6 @@
           },
           "description": "",
           "displayName": "CycleDurationSeconds",
-          "required": false,
-          "typeClasses": []
-        },
-        "cycleId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CycleId",
           "required": true,
           "typeClasses": []
         },
@@ -423,6 +459,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -488,21 +533,30 @@
             }
           }
         },
-        "hoistHeightMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HoistHeightMeters",
-          "required": true,
-          "typeClasses": []
-        },
-        "planId": {
+        "movementDirection": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "MovementDirection",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -530,7 +584,7 @@
     },
     "dispatch-agv-transfer": {
       "apiName": "dispatch-agv-transfer",
-      "description": "Initiates an AGV transfer between yard blocks and assigns an available vehicle.",
+      "description": "Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.",
       "displayName": "Dispatch AGV Transfer",
       "operations": [
         {
@@ -539,13 +593,22 @@
         }
       ],
       "parameters": {
-        "agvId": {
+        "agvFleetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AgvId",
+          "displayName": "AgvFleetId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -557,22 +620,22 @@
           "required": true,
           "typeClasses": []
         },
-        "cycleId": {
+        "destinationStack": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CycleId",
-          "required": false,
+          "displayName": "DestinationStack",
+          "required": true,
           "typeClasses": []
         },
-        "destinationBlock": {
+        "dispatchedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DestinationBlock",
-          "required": true,
+          "displayName": "DispatchedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -581,6 +644,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -646,40 +718,40 @@
             }
           }
         },
-        "payloadWeightKg": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originStack": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginStack",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "transferWeightTonnes": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PayloadWeightKg",
+          "displayName": "TransferWeightTonnes",
           "required": false,
-          "typeClasses": []
-        },
-        "sourceBlock": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceBlock",
-          "required": true,
-          "typeClasses": []
-        },
-        "transferCompleted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TransferCompleted",
-          "required": false,
-          "typeClasses": []
-        },
-        "transferId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TransferId",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +778,7 @@
     },
     "generate-stowage-plan": {
       "apiName": "generate-stowage-plan",
-      "description": "Computes a new stowage plan for a vessel based on cargo inventory, weight distribution, and anti-sway constraints.",
+      "description": "Computes a new stowage plan for a vessel call, assigning containers to bays with weight distribution and anti-sway lashing requirements.",
       "displayName": "Generate Stowage Plan",
       "operations": [
         {
@@ -715,21 +787,21 @@
         }
       ],
       "parameters": {
-        "antiSwayEnabled": {
+        "antiSwayRequired": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "AntiSwayEnabled",
-          "required": true,
+          "displayName": "AntiSwayRequired",
+          "required": false,
           "typeClasses": []
         },
-        "bayCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BayCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -748,6 +820,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,6 +858,15 @@
               }
             }
           }
+        },
+        "generatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -813,13 +903,31 @@
             }
           }
         },
-        "planId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PlanVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalWeightTonnes": {
@@ -849,12 +957,12 @@
           "required": true,
           "typeClasses": []
         },
-        "vesselId": {
+        "vesselCallId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VesselId",
+          "displayName": "VesselCallId",
           "required": true,
           "typeClasses": []
         }
@@ -864,7 +972,7 @@
     },
     "issue-manifest-attestation": {
       "apiName": "issue-manifest-attestation",
-      "description": "Creates a cryptographic attestation for a cargo manifest using the operator's DID identity.",
+      "description": "Issues a cryptographic manifest attestation binding the cargo manifest digest to a governed execution mode with egress posture.",
       "displayName": "Issue Manifest Attestation",
       "operations": [
         {
@@ -873,21 +981,12 @@
         }
       ],
       "parameters": {
-        "attestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "attestedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -900,21 +999,21 @@
           "required": true,
           "typeClasses": []
         },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -980,30 +1079,48 @@
             }
           }
         },
-        "manifestId": {
+        "issuedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ManifestId",
+          "displayName": "IssuedAt",
           "required": true,
           "typeClasses": []
         },
-        "planId": {
+        "manifestDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "ManifestDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "signatureAlgorithm": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignatureAlgorithm",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
           "required": true,
           "typeClasses": []
         },
@@ -1024,15 +1141,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Verified",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.issue-manifest-attestation",
@@ -1041,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-niyaku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgvTransfer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,20 +1260,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingCycle",
+          "apiName": "craneCycle",
           "cardinality": "ONE",
-          "displayName": "originatingCycle",
-          "foreignKeyPropertyApiName": "cycleId",
-          "linkTypeRid": "ri.CraneCycle.cycle-moves-container.AgvTransfer",
+          "displayName": "craneCycle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CraneCycle.crane-cycle-feeds-agv-transfer.AgvTransfer",
           "objectTypeApiName": "CraneCycle",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "contributingTransfers",
-          "cardinality": "MANY",
-          "displayName": "contributingTransfers",
-          "linkTypeRid": "ri.AgvTransfer.transfer-feeds-audit.EmissionsAudit",
-          "objectTypeApiName": "EmissionsAudit",
           "status": "ACTIVE"
         }
       ],
@@ -1181,7 +1273,7 @@
         "aliases": [],
         "apiName": "AgvTransfer",
         "datasources": [],
-        "description": "An automated guided vehicle transfer record tracking movement of containers between yard blocks and berth allocation.",
+        "description": "An automated guided vehicle transfer record tracking container movement between yard stacks and quay-side buffer zones.",
         "displayName": "AGV Transfer",
         "icon": {
           "color": "#2D72D2",
@@ -1189,14 +1281,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "transferId",
+        "primaryKey": "entityId",
         "properties": {
-          "agvId": {
+          "agvFleetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgvId",
-            "rid": "ri.AgvTransfer.agvId",
+            "displayName": "AgvFleetId",
+            "rid": "ri.AgvTransfer.agvFleetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgvTransfer.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1215,24 +1319,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cycleId": {
+          "destinationStack": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CycleId",
-            "rid": "ri.AgvTransfer.cycleId",
+            "displayName": "DestinationStack",
+            "rid": "ri.AgvTransfer.destinationStack",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationBlock": {
+          "dispatchedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DestinationBlock",
-            "rid": "ri.AgvTransfer.destinationBlock",
+            "displayName": "DispatchedAt",
+            "rid": "ri.AgvTransfer.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -1245,6 +1349,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AgvTransfer.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AgvTransfer.entityId",
             "status": {
               "type": "active"
             },
@@ -1275,48 +1391,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadWeightKg": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgvTransfer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originStack": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginStack",
+            "rid": "ri.AgvTransfer.originStack",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgvTransfer.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transferWeightTonnes": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PayloadWeightKg",
-            "rid": "ri.AgvTransfer.payloadWeightKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceBlock": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceBlock",
-            "rid": "ri.AgvTransfer.sourceBlock",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transferCompleted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "TransferCompleted",
-            "rid": "ri.AgvTransfer.transferCompleted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "transferId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TransferId",
-            "rid": "ri.AgvTransfer.transferId",
+            "displayName": "TransferWeightTonnes",
+            "rid": "ri.AgvTransfer.transferWeightTonnes",
             "status": {
               "type": "active"
             },
@@ -1350,14 +1466,14 @@
         },
         "rid": "ri.AgvTransfer",
         "status": "ACTIVE",
-        "titleProperty": "transferId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "BerthAllocation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,10 +1482,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "allocatedCycles",
+          "apiName": "craneCycles",
           "cardinality": "MANY",
-          "displayName": "allocatedCycles",
-          "linkTypeRid": "ri.BerthAllocation.allocation-hosts-cycle.CraneCycle",
+          "displayName": "craneCycles",
+          "linkTypeRid": "ri.BerthAllocation.berth-allocation-enables-crane-cycle.CraneCycle",
           "objectTypeApiName": "CraneCycle",
           "status": "ACTIVE"
         }
@@ -1378,7 +1494,7 @@
         "aliases": [],
         "apiName": "BerthAllocation",
         "datasources": [],
-        "description": "A record assigning a vessel to a specific berth at the terminal, coordinating arrival and departure scheduling.",
+        "description": "A berth allocation record assigning a vessel to a specific quay berth slot within a defined time window.",
         "displayName": "Berth Allocation",
         "icon": {
           "color": "#2D72D2",
@@ -1386,50 +1502,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "allocationId",
+        "primaryKey": "entityId",
         "properties": {
-          "allocationActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AllocationActive",
-            "rid": "ri.BerthAllocation.allocationActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "allocationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AllocationId",
-            "rid": "ri.BerthAllocation.allocationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "arrivalTime": {
+          "allocationWindowEnd": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ArrivalTime",
-            "rid": "ri.BerthAllocation.arrivalTime",
+            "displayName": "AllocationWindowEnd",
+            "rid": "ri.BerthAllocation.allocationWindowEnd",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "berthCode": {
+          "allocationWindowStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AllocationWindowStart",
+            "rid": "ri.BerthAllocation.allocationWindowStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "berthSlot": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BerthCode",
-            "rid": "ri.BerthAllocation.berthCode",
+            "displayName": "BerthSlot",
+            "rid": "ri.BerthAllocation.berthSlot",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BerthAllocation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1448,24 +1564,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "departureTime": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DepartureTime",
-            "rid": "ri.BerthAllocation.departureTime",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.BerthAllocation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BerthAllocation.entityId",
             "status": {
               "type": "active"
             },
@@ -1496,6 +1612,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.BerthAllocation.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BerthAllocation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BerthAllocation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1520,12 +1672,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vesselId": {
+          "vesselImoNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VesselId",
-            "rid": "ri.BerthAllocation.vesselId",
+            "displayName": "VesselImoNumber",
+            "rid": "ri.BerthAllocation.vesselImoNumber",
             "status": {
               "type": "active"
             },
@@ -1535,14 +1687,14 @@
         },
         "rid": "ri.BerthAllocation",
         "status": "ACTIVE",
-        "titleProperty": "allocationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CraneCycle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1551,29 +1703,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveringPlan",
+          "apiName": "stowagePlan",
           "cardinality": "ONE",
-          "displayName": "coveringPlan",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.StowagePlan.plan-covers-cycle.CraneCycle",
+          "displayName": "stowagePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StowagePlan.stowage-plan-covers-crane-cycle.CraneCycle",
           "objectTypeApiName": "StowagePlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "downstreamTransfers",
+          "apiName": "agvTransfers",
           "cardinality": "MANY",
-          "displayName": "downstreamTransfers",
-          "linkTypeRid": "ri.CraneCycle.cycle-moves-container.AgvTransfer",
+          "displayName": "agvTransfers",
+          "linkTypeRid": "ri.CraneCycle.crane-cycle-feeds-agv-transfer.AgvTransfer",
           "objectTypeApiName": "AgvTransfer",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostingAllocation",
+          "apiName": "berthAllocation",
           "cardinality": "ONE",
-          "displayName": "hostingAllocation",
-          "foreignKeyPropertyApiName": "allocationId",
-          "linkTypeRid": "ri.BerthAllocation.allocation-hosts-cycle.CraneCycle",
+          "displayName": "berthAllocation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BerthAllocation.berth-allocation-enables-crane-cycle.CraneCycle",
           "objectTypeApiName": "BerthAllocation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "emissionsAudits",
+          "cardinality": "MANY",
+          "displayName": "emissionsAudits",
+          "linkTypeRid": "ri.CraneCycle.crane-cycle-contributes-to-emissions-audit.EmissionsAudit",
+          "objectTypeApiName": "EmissionsAudit",
           "status": "ACTIVE"
         }
       ],
@@ -1581,7 +1741,7 @@
         "aliases": [],
         "apiName": "CraneCycle",
         "datasources": [],
-        "description": "A single ship-to-shore crane movement cycle tracking hoist, trolley traverse, and lashing operations.",
+        "description": "A single STS (ship-to-shore) crane hoist cycle recording the movement of one container between vessel bay and yard stack.",
         "displayName": "Crane Cycle",
         "icon": {
           "color": "#2D72D2",
@@ -1589,14 +1749,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cycleId",
+        "primaryKey": "entityId",
         "properties": {
-          "allocationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AllocationId",
-            "rid": "ri.CraneCycle.allocationId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CraneCycle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1615,12 +1775,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "containerId": {
+          "containerIsoCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContainerId",
-            "rid": "ri.CraneCycle.containerId",
+            "displayName": "ContainerIsoCode",
+            "rid": "ri.CraneCycle.containerIsoCode",
             "status": {
               "type": "active"
             },
@@ -1663,24 +1823,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cycleId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CycleId",
-            "rid": "ri.CraneCycle.cycleId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.CraneCycle.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CraneCycle.entityId",
             "status": {
               "type": "active"
             },
@@ -1711,24 +1871,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hoistHeightMeters": {
+          "movementDirection": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "HoistHeightMeters",
-            "rid": "ri.CraneCycle.hoistHeightMeters",
+            "displayName": "MovementDirection",
+            "rid": "ri.CraneCycle.movementDirection",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.CraneCycle.planId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CraneCycle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CraneCycle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1762,14 +1934,14 @@
         },
         "rid": "ri.CraneCycle",
         "status": "ACTIVE",
-        "titleProperty": "cycleId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EmissionsAudit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1778,12 +1950,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingAudit",
+          "apiName": "craneCycle",
           "cardinality": "ONE",
-          "displayName": "containingAudit",
-          "foreignKeyPropertyApiName": "transferId",
-          "linkTypeRid": "ri.AgvTransfer.transfer-feeds-audit.EmissionsAudit",
-          "objectTypeApiName": "AgvTransfer",
+          "displayName": "craneCycle",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CraneCycle.crane-cycle-contributes-to-emissions-audit.EmissionsAudit",
+          "objectTypeApiName": "CraneCycle",
           "status": "ACTIVE"
         }
       ],
@@ -1791,7 +1963,7 @@
         "aliases": [],
         "apiName": "EmissionsAudit",
         "datasources": [],
-        "description": "An audit record tracking carbon emissions and energy consumption across cargo handling operations.",
+        "description": "An emissions audit record capturing carbon intensity metrics for terminal operations during a defined reporting period.",
         "displayName": "Emissions Audit",
         "icon": {
           "color": "#2D72D2",
@@ -1799,26 +1971,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "auditId",
+        "primaryKey": "entityId",
         "properties": {
-          "auditId": {
+          "auditClosedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AuditId",
-            "rid": "ri.EmissionsAudit.auditId",
+            "displayName": "AuditClosedAt",
+            "rid": "ri.EmissionsAudit.auditClosedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditPassed": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AuditPassed",
-            "rid": "ri.EmissionsAudit.auditPassed",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmissionsAudit.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1849,12 +2021,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "energyConsumedKwh": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EnergyConsumedKwh",
-            "rid": "ri.EmissionsAudit.energyConsumedKwh",
+            "displayName": "EntityId",
+            "rid": "ri.EmissionsAudit.entityId",
             "status": {
               "type": "active"
             },
@@ -1885,6 +2057,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "greenCrossCompliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "GreenCrossCompliant",
+            "rid": "ri.EmissionsAudit.greenCrossCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmissionsAudit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "reportingPeriodEnd": {
             "dataType": {
               "type": "timestamp"
@@ -1909,24 +2105,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalCo2Tonnes": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalCo2Tonnes",
-            "rid": "ri.EmissionsAudit.totalCo2Tonnes",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmissionsAudit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transferId": {
+          "totalCo2Tonnes": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "TransferId",
-            "rid": "ri.EmissionsAudit.transferId",
+            "displayName": "TotalCo2Tonnes",
+            "rid": "ri.EmissionsAudit.totalCo2Tonnes",
             "status": {
               "type": "active"
             },
@@ -1960,14 +2156,14 @@
         },
         "rid": "ri.EmissionsAudit",
         "status": "ACTIVE",
-        "titleProperty": "auditId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ManifestAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1976,11 +2172,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestedPlan",
+          "apiName": "stowagePlan",
           "cardinality": "ONE",
-          "displayName": "attestedPlan",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.StowagePlan.plan-attested-by-manifest.ManifestAttestation",
+          "displayName": "stowagePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StowagePlan.stowage-plan-attested-by-manifest-attestation.ManifestAttestation",
           "objectTypeApiName": "StowagePlan",
           "status": "ACTIVE"
         }
@@ -1989,7 +2185,7 @@
         "aliases": [],
         "apiName": "ManifestAttestation",
         "datasources": [],
-        "description": "A cryptographic attestation record verifying the accuracy and completeness of a cargo manifest.",
+        "description": "A cryptographic attestation binding the cargo manifest to a validated execution mode, ensuring chain-of-custody integrity.",
         "displayName": "Manifest Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1997,26 +2193,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "attestationId",
+        "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.ManifestAttestation.attestationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AttestedAt",
-            "rid": "ri.ManifestAttestation.attestedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ManifestAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2035,24 +2219,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidIdentifier",
-            "rid": "ri.ManifestAttestation.didIdentifier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ManifestAttestation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ManifestAttestation.entityId",
             "status": {
               "type": "active"
             },
@@ -2083,36 +2267,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "issuedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.ManifestAttestation.manifestId",
+            "displayName": "IssuedAt",
+            "rid": "ri.ManifestAttestation.issuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "manifestDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.ManifestAttestation.planId",
+            "displayName": "ManifestDigest",
+            "rid": "ri.ManifestAttestation.manifestDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signatureAlgorithm": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignatureAlgorithm",
-            "rid": "ri.ManifestAttestation.signatureAlgorithm",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ManifestAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ManifestAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.ManifestAttestation.statusLabel",
             "status": {
               "type": "active"
             },
@@ -2142,30 +2350,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Verified",
-            "rid": "ri.ManifestAttestation.verified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ManifestAttestation",
         "status": "ACTIVE",
-        "titleProperty": "attestationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "StowagePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2174,19 +2370,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredCycles",
+          "apiName": "craneCycles",
           "cardinality": "MANY",
-          "displayName": "coveredCycles",
-          "linkTypeRid": "ri.StowagePlan.plan-covers-cycle.CraneCycle",
+          "displayName": "craneCycles",
+          "linkTypeRid": "ri.StowagePlan.stowage-plan-covers-crane-cycle.CraneCycle",
           "objectTypeApiName": "CraneCycle",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestations",
+          "apiName": "manifestAttestations",
           "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.StowagePlan.plan-attested-by-manifest.ManifestAttestation",
+          "displayName": "manifestAttestations",
+          "linkTypeRid": "ri.StowagePlan.stowage-plan-attested-by-manifest-attestation.ManifestAttestation",
           "objectTypeApiName": "ManifestAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.niyaku-cargo-handling-to-repository-anchor.StowagePlan",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.niyaku-cargo-handling-to-canonical-parent.StowagePlan",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2194,7 +2408,7 @@
         "aliases": [],
         "apiName": "StowagePlan",
         "datasources": [],
-        "description": "A computed plan for arranging cargo within a vessel's hold, including weight distribution, anti-sway parameters, and bay assignments.",
+        "description": "A computed stowage plan for a vessel call, encoding container-to-bay assignments, weight distribution, and anti-sway lashing requirements.",
         "displayName": "Stowage Plan",
         "icon": {
           "color": "#2D72D2",
@@ -2202,26 +2416,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "planId",
+        "primaryKey": "entityId",
         "properties": {
-          "antiSwayEnabled": {
+          "antiSwayRequired": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "AntiSwayEnabled",
-            "rid": "ri.StowagePlan.antiSwayEnabled",
+            "displayName": "AntiSwayRequired",
+            "rid": "ri.StowagePlan.antiSwayRequired",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "bayCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "BayCount",
-            "rid": "ri.StowagePlan.bayCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StowagePlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2252,12 +2466,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.StowagePlan.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.StowagePlan.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.StowagePlan.generatedAt",
             "status": {
               "type": "active"
             },
@@ -2276,12 +2514,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.StowagePlan.planId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StowagePlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PlanVersion",
+            "rid": "ri.StowagePlan.planVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StowagePlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2324,12 +2586,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "vesselId": {
+          "vesselCallId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VesselId",
-            "rid": "ri.StowagePlan.vesselId",
+            "displayName": "VesselCallId",
+            "rid": "ri.StowagePlan.vesselCallId",
             "status": {
               "type": "active"
             },
@@ -2339,57 +2601,179 @@
         },
         "rid": "ri.StowagePlan",
         "status": "ACTIVE",
-        "titleProperty": "planId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "niyakuCargoHandlingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "niyakuCargoHandlingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.niyaku-cargo-handling-to-repository-anchor.StowagePlan",
+          "objectTypeApiName": "StowagePlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "niyakuCargoHandlingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "niyakuCargoHandlingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.niyaku-cargo-handling-to-canonical-parent.StowagePlan",
+          "objectTypeApiName": "StowagePlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNiyaku",
-    "description": "Ontology for automated port cargo handling operations covering stowage planning, crane cycles, AGV transfers, emissions auditing, and manifest attestation within the Tamaki artificial organism.",
+    "description": "Port-side cargo handling ontology covering stowage planning, crane cycles, AGV transfers, berth allocation, emissions auditing, and manifest attestation for the niyaku automated terminal organism.",
     "displayName": "Niyaku Cargo Handling Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-niyaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-niyaku under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objStowagePlan = defineObject({
   apiName: "StowagePlan",
   displayName: "Stowage Plan",
   pluralDisplayName: "Stowage Plans",
-  description: "A computed plan for arranging cargo within a vessel's hold, including weight distribution, anti-sway parameters, and bay assignments.",
-  primaryKeyPropertyApiName: "planId",
-  titlePropertyApiName: "planId",
+  description: "A computed stowage plan for a vessel call, encoding container-to-bay assignments, weight distribution, and anti-sway lashing requirements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    planId: str(),
-    vesselId: str(),
+    entityId: str(),
+    vesselCallId: str(),
+    planVersion: int(),
     totalWeightTonnes: dbl(),
-    antiSwayEnabled: bool(),
-    bayCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    antiSwayRequired: bool(),
+    generatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,23 +155,24 @@ export const objCraneCycle = defineObject({
   apiName: "CraneCycle",
   displayName: "Crane Cycle",
   pluralDisplayName: "Crane Cycles",
-  description: "A single ship-to-shore crane movement cycle tracking hoist, trolley traverse, and lashing operations.",
-  primaryKeyPropertyApiName: "cycleId",
-  titlePropertyApiName: "cycleId",
+  description: "A single STS (ship-to-shore) crane hoist cycle recording the movement of one container between vessel bay and yard stack.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    cycleId: str(),
+    entityId: str(),
     craneId: str(),
-    containerId: str(),
-    hoistHeightMeters: dbl(),
     cycleDurationSeconds: int(),
+    containerIsoCode: str(),
+    movementDirection: str(),
     completedAt: ts(),
-    planId: str(),
-    allocationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,72 +182,24 @@ export const objAgvTransfer = defineObject({
   apiName: "AgvTransfer",
   displayName: "AGV Transfer",
   pluralDisplayName: "AGV Transfers",
-  description: "An automated guided vehicle transfer record tracking movement of containers between yard blocks and berth allocation.",
-  primaryKeyPropertyApiName: "transferId",
-  titlePropertyApiName: "transferId",
+  description: "An automated guided vehicle transfer record tracking container movement between yard stacks and quay-side buffer zones.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    transferId: str(),
-    agvId: str(),
-    sourceBlock: str(),
-    destinationBlock: str(),
-    payloadWeightKg: dbl(),
-    transferCompleted: bool(),
-    cycleId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEmissionsAudit = defineObject({
-  apiName: "EmissionsAudit",
-  displayName: "Emissions Audit",
-  pluralDisplayName: "Emissions Audits",
-  description: "An audit record tracking carbon emissions and energy consumption across cargo handling operations.",
-  primaryKeyPropertyApiName: "auditId",
-  titlePropertyApiName: "auditId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    auditId: str(),
-    reportingPeriodStart: ts(),
-    reportingPeriodEnd: ts(),
-    totalCo2Tonnes: dbl(),
-    energyConsumedKwh: dbl(),
-    auditPassed: bool(),
-    transferId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objManifestAttestation = defineObject({
-  apiName: "ManifestAttestation",
-  displayName: "Manifest Attestation",
-  pluralDisplayName: "Manifest Attestations",
-  description: "A cryptographic attestation record verifying the accuracy and completeness of a cargo manifest.",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    attestationId: str(),
-    manifestId: str(),
-    didIdentifier: str(),
-    signatureAlgorithm: str(),
-    attestedAt: ts(),
-    verified: bool(),
-    planId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    agvFleetId: str(),
+    originStack: str(),
+    destinationStack: str(),
+    transferWeightTonnes: dbl(),
+    dispatchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,152 +209,253 @@ export const objBerthAllocation = defineObject({
   apiName: "BerthAllocation",
   displayName: "Berth Allocation",
   pluralDisplayName: "Berth Allocations",
-  description: "A record assigning a vessel to a specific berth at the terminal, coordinating arrival and departure scheduling.",
-  primaryKeyPropertyApiName: "allocationId",
-  titlePropertyApiName: "allocationId",
+  description: "A berth allocation record assigning a vessel to a specific quay berth slot within a defined time window.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    allocationId: str(),
-    vesselId: str(),
-    berthCode: str(),
-    arrivalTime: ts(),
-    departureTime: ts(),
-    allocationActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    berthSlot: str(),
+    vesselImoNumber: str(),
+    allocationWindowStart: ts(),
+    allocationWindowEnd: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPlanCoversCycle = defineLink({
-  apiName: "planCoversCycle",
+export const objEmissionsAudit = defineObject({
+  apiName: "EmissionsAudit",
+  displayName: "Emissions Audit",
+  pluralDisplayName: "Emissions Audits",
+  description: "An emissions audit record capturing carbon intensity metrics for terminal operations during a defined reporting period.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reportingPeriodStart: ts(),
+    reportingPeriodEnd: ts(),
+    totalCo2Tonnes: dbl(),
+    greenCrossCompliant: bool(),
+    auditClosedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objManifestAttestation = defineObject({
+  apiName: "ManifestAttestation",
+  displayName: "Manifest Attestation",
+  pluralDisplayName: "Manifest Attestations",
+  description: "A cryptographic attestation binding the cargo manifest to a validated execution mode, ensuring chain-of-custody integrity.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    manifestDigest: str(),
+    issuedAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkStowagePlanCoversCraneCycle = defineLink({
+  apiName: "stowagePlanCoversCraneCycle",
   one: {
     object: objStowagePlan,
     metadata: {
-      apiName: "coveredCycles",
-      displayName: "coveredCycles",
-      pluralDisplayName: "coveredCycles",
+      apiName: "craneCycles",
+      displayName: "craneCycles",
+      pluralDisplayName: "craneCycles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCraneCycle,
     metadata: {
-      apiName: "coveringPlan",
-      displayName: "coveringPlan",
-      pluralDisplayName: "coveringPlan",
+      apiName: "stowagePlan",
+      displayName: "stowagePlan",
+      pluralDisplayName: "stowagePlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "planId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCycleMovesContainer = defineLink({
-  apiName: "cycleMovesContainer",
+export const linkCraneCycleFeedsAgvTransfer = defineLink({
+  apiName: "craneCycleFeedsAgvTransfer",
   one: {
     object: objCraneCycle,
     metadata: {
-      apiName: "downstreamTransfers",
-      displayName: "downstreamTransfers",
-      pluralDisplayName: "downstreamTransfers",
+      apiName: "agvTransfers",
+      displayName: "agvTransfers",
+      pluralDisplayName: "agvTransfers",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAgvTransfer,
     metadata: {
-      apiName: "originatingCycle",
-      displayName: "originatingCycle",
-      pluralDisplayName: "originatingCycle",
+      apiName: "craneCycle",
+      displayName: "craneCycle",
+      pluralDisplayName: "craneCycle",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "cycleId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkTransferFeedsAudit = defineLink({
-  apiName: "transferFeedsAudit",
+export const linkBerthAllocationEnablesCraneCycle = defineLink({
+  apiName: "berthAllocationEnablesCraneCycle",
   one: {
-    object: objAgvTransfer,
+    object: objBerthAllocation,
     metadata: {
-      apiName: "contributingTransfers",
-      displayName: "contributingTransfers",
-      pluralDisplayName: "contributingTransfers",
+      apiName: "craneCycles",
+      displayName: "craneCycles",
+      pluralDisplayName: "craneCycles",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCraneCycle,
+    metadata: {
+      apiName: "berthAllocation",
+      displayName: "berthAllocation",
+      pluralDisplayName: "berthAllocation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCraneCycleContributesToEmissionsAudit = defineLink({
+  apiName: "craneCycleContributesToEmissionsAudit",
+  one: {
+    object: objCraneCycle,
+    metadata: {
+      apiName: "emissionsAudits",
+      displayName: "emissionsAudits",
+      pluralDisplayName: "emissionsAudits",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEmissionsAudit,
     metadata: {
-      apiName: "containingAudit",
-      displayName: "containingAudit",
-      pluralDisplayName: "containingAudit",
+      apiName: "craneCycle",
+      displayName: "craneCycle",
+      pluralDisplayName: "craneCycle",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "transferId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAllocationHostsCycle = defineLink({
-  apiName: "allocationHostsCycle",
-  one: {
-    object: objBerthAllocation,
-    metadata: {
-      apiName: "allocatedCycles",
-      displayName: "allocatedCycles",
-      pluralDisplayName: "allocatedCycles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCraneCycle,
-    metadata: {
-      apiName: "hostingAllocation",
-      displayName: "hostingAllocation",
-      pluralDisplayName: "hostingAllocation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "allocationId",
-});
-
-export const linkPlanAttestedByManifest = defineLink({
-  apiName: "planAttestedByManifest",
+export const linkStowagePlanAttestedByManifestAttestation = defineLink({
+  apiName: "stowagePlanAttestedByManifestAttestation",
   one: {
     object: objStowagePlan,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
+      apiName: "manifestAttestations",
+      displayName: "manifestAttestations",
+      pluralDisplayName: "manifestAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objManifestAttestation,
     metadata: {
-      apiName: "attestedPlan",
-      displayName: "attestedPlan",
-      pluralDisplayName: "attestedPlan",
+      apiName: "stowagePlan",
+      displayName: "stowagePlan",
+      pluralDisplayName: "stowagePlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "planId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "niyakuCargoHandlingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "niyakuCargoHandlingGovernedRecords",
+      displayName: "niyakuCargoHandlingGovernedRecords",
+      pluralDisplayName: "niyakuCargoHandlingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStowagePlan,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "niyakuCargoHandlingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "niyakuCargoHandlingDomainItems",
+      displayName: "niyakuCargoHandlingDomainItems",
+      pluralDisplayName: "niyakuCargoHandlingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStowagePlan,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionGenerateStowagePlan = defineCreateObjectAction({
   objectType: objStowagePlan,
   apiName: "generate-stowage-plan",
   displayName: "Generate Stowage Plan",
-  description: "Computes a new stowage plan for a vessel based on cargo inventory, weight distribution, and anti-sway constraints.",
+  description: "Computes a new stowage plan for a vessel call, assigning containers to bays with weight distribution and anti-sway lashing requirements.",
   status: "active",
   parameterConfiguration: {
-    planId: reqStr(),
-    vesselId: reqStr(),
+    entityId: reqStr(),
+    vesselCallId: reqStr(),
+    planVersion: reqInt(),
     totalWeightTonnes: reqDbl(),
-    antiSwayEnabled: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,13 +468,13 @@ export const actionCompleteCraneCycle = defineCreateObjectAction({
   objectType: objCraneCycle,
   apiName: "complete-crane-cycle",
   displayName: "Complete Crane Cycle",
-  description: "Marks a crane cycle as completed and records final hoist height, duration, and container placement.",
+  description: "Marks an STS crane hoist cycle as completed, recording duration, container ISO code, and movement direction.",
   status: "active",
   parameterConfiguration: {
-    cycleId: reqStr(),
+    entityId: reqStr(),
     craneId: reqStr(),
-    containerId: reqStr(),
-    hoistHeightMeters: reqDbl(),
+    cycleDurationSeconds: reqInt(),
+    containerIsoCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -385,13 +487,32 @@ export const actionDispatchAgvTransfer = defineCreateObjectAction({
   objectType: objAgvTransfer,
   apiName: "dispatch-agv-transfer",
   displayName: "Dispatch AGV Transfer",
-  description: "Initiates an AGV transfer between yard blocks and assigns an available vehicle.",
+  description: "Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.",
   status: "active",
   parameterConfiguration: {
-    transferId: reqStr(),
-    agvId: reqStr(),
-    sourceBlock: reqStr(),
-    destinationBlock: reqStr(),
+    entityId: reqStr(),
+    agvFleetId: reqStr(),
+    originStack: reqStr(),
+    destinationStack: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateBerthAllocation = defineCreateObjectAction({
+  objectType: objBerthAllocation,
+  apiName: "activate-berth-allocation",
+  displayName: "Activate Berth Allocation",
+  description: "Activates a berth allocation record, making the assigned quay slot available for the vessel within the defined window.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    berthSlot: reqStr(),
+    vesselImoNumber: reqStr(),
+    allocationWindowStart: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -404,10 +525,10 @@ export const actionCloseEmissionsAudit = defineCreateObjectAction({
   objectType: objEmissionsAudit,
   apiName: "close-emissions-audit",
   displayName: "Close Emissions Audit",
-  description: "Finalizes an emissions audit by computing totals and determining compliance pass/fail.",
+  description: "Closes an emissions audit for the reporting period, finalizing CO2 totals and Green-Cross compliance determination.",
   status: "active",
   parameterConfiguration: {
-    auditId: reqStr(),
+    entityId: reqStr(),
     reportingPeriodStart: reqTs(),
     reportingPeriodEnd: reqTs(),
     totalCo2Tonnes: reqDbl(),
@@ -423,32 +544,13 @@ export const actionIssueManifestAttestation = defineCreateObjectAction({
   objectType: objManifestAttestation,
   apiName: "issue-manifest-attestation",
   displayName: "Issue Manifest Attestation",
-  description: "Creates a cryptographic attestation for a cargo manifest using the operator's DID identity.",
+  description: "Issues a cryptographic manifest attestation binding the cargo manifest digest to a governed execution mode with egress posture.",
   status: "active",
   parameterConfiguration: {
-    attestationId: reqStr(),
-    manifestId: reqStr(),
-    didIdentifier: reqStr(),
-    signatureAlgorithm: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateBerthAllocation = defineCreateObjectAction({
-  objectType: objBerthAllocation,
-  apiName: "activate-berth-allocation",
-  displayName: "Activate Berth Allocation",
-  description: "Activates a berth allocation for a vessel, triggering downstream crane and AGV scheduling.",
-  status: "active",
-  parameterConfiguration: {
-    allocationId: reqStr(),
-    vesselId: reqStr(),
-    berthCode: reqStr(),
-    arrivalTime: reqTs(),
+    entityId: reqStr(),
+    manifestDigest: reqStr(),
+    issuedAt: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchAgvTransfer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agvId: {
-      displayName: 'AgvId';
+    agvFleetId: {
+      displayName: 'AgvFleetId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,23 +29,29 @@ export namespace dispatchAgvTransfer {
       nullable: false;
       type: 'timestamp';
     };
-    cycleId: {
-      displayName: 'CycleId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    destinationBlock: {
-      displayName: 'DestinationBlock';
+    destinationStack: {
+      displayName: 'DestinationStack';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,29 +65,29 @@ export namespace dispatchAgvTransfer {
       nullable: false;
       type: 'string';
     };
-    payloadWeightKg: {
-      displayName: 'PayloadWeightKg';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    originStack: {
+      displayName: 'OriginStack';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    transferWeightTonnes: {
+      displayName: 'TransferWeightTonnes';
       multiplicity: false;
       nullable: true;
       type: 'double';
-    };
-    sourceBlock: {
-      displayName: 'SourceBlock';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    transferCompleted: {
-      displayName: 'TransferCompleted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    transferId: {
-      displayName: 'TransferId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace dispatchAgvTransfer {
   };
 
   /**
-   * Initiates an AGV transfer between yard blocks and assigns an available vehicle.
+   * Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.
    */
   export interface Params {
-    readonly agvId: ActionParam.PrimitiveType<'string'>;
+    readonly agvFleetId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cycleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly destinationStack: ActionParam.PrimitiveType<'string'>;
 
-    readonly destinationBlock: ActionParam.PrimitiveType<'string'>;
+    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly payloadWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceBlock: ActionParam.PrimitiveType<'string'>;
+    readonly originStack: ActionParam.PrimitiveType<'string'>;
 
-    readonly transferCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly transferId: ActionParam.PrimitiveType<'string'>;
+    readonly transferWeightTonnes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace dispatchAgvTransfer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates an AGV transfer between yard blocks and assigns an available vehicle.
+     * Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchAgvTransfer.Params,
@@ -140,30 +156,32 @@ export namespace dispatchAgvTransfer {
 }
 
 /**
- * Initiates an AGV transfer between yard blocks and assigns an available vehicle.
+ * Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agvId
+ * @param {ActionParam.PrimitiveType<"string">} agvFleetId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cycleId]
- * @param {ActionParam.PrimitiveType<"string">} destinationBlock
+ * @param {ActionParam.PrimitiveType<"string">} destinationStack
+ * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [payloadWeightKg]
- * @param {ActionParam.PrimitiveType<"string">} sourceBlock
- * @param {ActionParam.PrimitiveType<"boolean">} [transferCompleted]
- * @param {ActionParam.PrimitiveType<"string">} transferId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} originStack
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [transferWeightTonnes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchAgvTransfer extends ActionDefinition<dispatchAgvTransfer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchAgvTransfer';
-    description: 'Initiates an AGV transfer between yard blocks and assigns an available vehicle.';
+    description: 'Dispatches an AGV transfer between yard stacks, recording origin, destination, and container weight.';
     displayName: 'Dispatch AGV Transfer';
     modifiedEntities: {
       AgvTransfer: {
