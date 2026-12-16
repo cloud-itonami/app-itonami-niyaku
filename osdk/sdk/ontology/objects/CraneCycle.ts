@@ -4,6 +4,7 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StowagePlan } from './StowagePlan.js';
 import type { AgvTransfer } from './AgvTransfer.js';
 import type { BerthAllocation } from './BerthAllocation.js';
+import type { EmissionsAudit } from './EmissionsAudit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,34 +20,36 @@ import type {
 
 export namespace CraneCycle {
   export type PropertyKeys =
-    | 'allocationId'
+    | 'canonicalTargetId'
     | 'completedAt'
-    | 'containerId'
+    | 'containerIsoCode'
     | 'craneId'
     | 'createdAt'
     | 'cycleDurationSeconds'
-    | 'cycleId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hoistHeightMeters'
-    | 'planId'
+    | 'movementDirection'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringPlan: $SingleLinkAccessor<StowagePlan>;
-    readonly downstreamTransfers: AgvTransfer.ObjectSet;
-    readonly hostingAllocation: $SingleLinkAccessor<BerthAllocation>;
+    readonly agvTransfers: AgvTransfer.ObjectSet;
+    readonly berthAllocation: $SingleLinkAccessor<BerthAllocation>;
+    readonly emissionsAudits: EmissionsAudit.ObjectSet;
+    readonly stowagePlan: $SingleLinkAccessor<StowagePlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allocationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +59,9 @@ export namespace CraneCycle {
     /**
      *   property status: active
      *
-     *   display name: 'ContainerId'
+     *   display name: 'ContainerIsoCode'
      */
-    readonly containerId: $PropType['string'] | undefined;
+    readonly containerIsoCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +83,15 @@ export namespace CraneCycle {
     /**
      *   property status: active
      *
-     *   display name: 'CycleId'
-     */
-    readonly cycleId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -104,15 +107,21 @@ export namespace CraneCycle {
     /**
      *   property status: active
      *
-     *   display name: 'HoistHeightMeters'
+     *   display name: 'MovementDirection'
      */
-    readonly hoistHeightMeters: $PropType['double'] | undefined;
+    readonly movementDirection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +155,16 @@ export interface CraneCycle extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CraneCycle';
-  primaryKeyApiName: 'cycleId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CraneCycle.ObjectSet;
     props: CraneCycle.Props;
     linksType: CraneCycle.Links;
     strictProps: CraneCycle.StrictProps;
-    requiredProps: 'cycleId';
+    requiredProps: 'entityId';
     apiName: 'CraneCycle';
-    description: 'A single ship-to-shore crane movement cycle tracking hoist, trolley traverse, and lashing operations.';
+    description: 'A single STS (ship-to-shore) crane hoist cycle recording the movement of one container between vessel bay and yard stack.';
     displayName: 'Crane Cycle';
     icon: {
       type: 'blueprint';
@@ -164,26 +173,27 @@ export interface CraneCycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringPlan: $ObjectMetadata.Link<StowagePlan, false>;
-      downstreamTransfers: $ObjectMetadata.Link<AgvTransfer, true>;
-      hostingAllocation: $ObjectMetadata.Link<BerthAllocation, false>;
+      agvTransfers: $ObjectMetadata.Link<AgvTransfer, true>;
+      berthAllocation: $ObjectMetadata.Link<BerthAllocation, false>;
+      emissionsAudits: $ObjectMetadata.Link<EmissionsAudit, true>;
+      stowagePlan: $ObjectMetadata.Link<StowagePlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cycleId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllocationId'
+       *   display name: 'CanonicalTargetId'
        */
-      allocationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +203,9 @@ export interface CraneCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContainerId'
+       *   display name: 'ContainerIsoCode'
        */
-      containerId: $PropertyDef<'string', 'nullable', 'single'>;
+      containerIsoCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,15 +227,15 @@ export interface CraneCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CycleId'
-       */
-      cycleId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,15 +251,21 @@ export interface CraneCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoistHeightMeters'
+       *   display name: 'MovementDirection'
        */
-      hoistHeightMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      movementDirection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'OntologyVerificationState'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +281,7 @@ export interface CraneCycle extends $ObjectTypeDefinition {
     };
     rid: 'ri.CraneCycle';
     status: 'ACTIVE';
-    titleProperty: 'cycleId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +291,7 @@ export const CraneCycle = {
   type: 'object',
   apiName: 'CraneCycle',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cycleId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CraneCycle',

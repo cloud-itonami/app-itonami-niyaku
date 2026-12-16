@@ -17,48 +17,51 @@ import type {
 
 export namespace BerthAllocation {
   export type PropertyKeys =
-    | 'allocationActive'
-    | 'allocationId'
-    | 'arrivalTime'
-    | 'berthCode'
+    | 'allocationWindowEnd'
+    | 'allocationWindowStart'
+    | 'berthSlot'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'departureTime'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vesselId';
+    | 'vesselImoNumber';
 
   export interface Links {
-    readonly allocatedCycles: CraneCycle.ObjectSet;
+    readonly craneCycles: CraneCycle.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocationActive'
+     *   display name: 'AllocationWindowEnd'
      */
-    readonly allocationActive: $PropType['boolean'] | undefined;
+    readonly allocationWindowEnd: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AllocationId'
+     *   display name: 'AllocationWindowStart'
      */
-    readonly allocationId: $PropType['string'];
+    readonly allocationWindowStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTime'
+     *   display name: 'BerthSlot'
      */
-    readonly arrivalTime: $PropType['timestamp'] | undefined;
+    readonly berthSlot: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BerthCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly berthCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +71,15 @@ export namespace BerthAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'DepartureTime'
-     */
-    readonly departureTime: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,6 +95,24 @@ export namespace BerthAllocation {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -104,9 +125,9 @@ export namespace BerthAllocation {
     /**
      *   property status: active
      *
-     *   display name: 'VesselId'
+     *   display name: 'VesselImoNumber'
      */
-    readonly vesselId: $PropType['string'] | undefined;
+    readonly vesselImoNumber: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +149,16 @@ export interface BerthAllocation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'BerthAllocation';
-  primaryKeyApiName: 'allocationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: BerthAllocation.ObjectSet;
     props: BerthAllocation.Props;
     linksType: BerthAllocation.Links;
     strictProps: BerthAllocation.StrictProps;
-    requiredProps: 'allocationId';
+    requiredProps: 'entityId';
     apiName: 'BerthAllocation';
-    description: 'A record assigning a vessel to a specific berth at the terminal, coordinating arrival and departure scheduling.';
+    description: 'A berth allocation record assigning a vessel to a specific quay berth slot within a defined time window.';
     displayName: 'Berth Allocation';
     icon: {
       type: 'blueprint';
@@ -146,42 +167,42 @@ export interface BerthAllocation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      allocatedCycles: $ObjectMetadata.Link<CraneCycle, true>;
+      craneCycles: $ObjectMetadata.Link<CraneCycle, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'allocationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllocationActive'
+       *   display name: 'AllocationWindowEnd'
        */
-      allocationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      allocationWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AllocationId'
+       *   display name: 'AllocationWindowStart'
        */
-      allocationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      allocationWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTime'
+       *   display name: 'BerthSlot'
        */
-      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      berthSlot: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BerthCode'
+       *   display name: 'CanonicalTargetId'
        */
-      berthCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +212,15 @@ export interface BerthAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartureTime'
-       */
-      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +236,24 @@ export interface BerthAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -227,13 +266,13 @@ export interface BerthAllocation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VesselId'
+       *   display name: 'VesselImoNumber'
        */
-      vesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      vesselImoNumber: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BerthAllocation';
     status: 'ACTIVE';
-    titleProperty: 'allocationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const BerthAllocation = {
   type: 'object',
   apiName: 'BerthAllocation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'allocationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.BerthAllocation',

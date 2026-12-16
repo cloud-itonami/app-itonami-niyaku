@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AgvTransfer } from './AgvTransfer.js';
+import type { CraneCycle } from './CraneCycle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,39 @@ import type {
 
 export namespace EmissionsAudit {
   export type PropertyKeys =
-    | 'auditId'
-    | 'auditPassed'
+    | 'auditClosedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'energyConsumedKwh'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'greenCrossCompliant'
+    | 'ontologyVerificationState'
     | 'reportingPeriodEnd'
     | 'reportingPeriodStart'
+    | 'repositoryAnchorId'
     | 'totalCo2Tonnes'
-    | 'transferId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingAudit: $SingleLinkAccessor<AgvTransfer>;
+    readonly craneCycle: $SingleLinkAccessor<CraneCycle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditId'
+     *   display name: 'AuditClosedAt'
      */
-    readonly auditId: $PropType['string'];
+    readonly auditClosedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditPassed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditPassed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +65,9 @@ export namespace EmissionsAudit {
     /**
      *   property status: active
      *
-     *   display name: 'EnergyConsumedKwh'
+     *   display name: 'EntityId'
      */
-    readonly energyConsumedKwh: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,6 +83,18 @@ export namespace EmissionsAudit {
     /**
      *   property status: active
      *
+     *   display name: 'GreenCrossCompliant'
+     */
+    readonly greenCrossCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReportingPeriodEnd'
      */
     readonly reportingPeriodEnd: $PropType['timestamp'] | undefined;
@@ -93,15 +107,15 @@ export namespace EmissionsAudit {
     /**
      *   property status: active
      *
-     *   display name: 'TotalCo2Tonnes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalCo2Tonnes: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransferId'
+     *   display name: 'TotalCo2Tonnes'
      */
-    readonly transferId: $PropType['string'] | undefined;
+    readonly totalCo2Tonnes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmissionsAudit';
-  primaryKeyApiName: 'auditId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmissionsAudit.ObjectSet;
     props: EmissionsAudit.Props;
     linksType: EmissionsAudit.Links;
     strictProps: EmissionsAudit.StrictProps;
-    requiredProps: 'auditId';
+    requiredProps: 'entityId';
     apiName: 'EmissionsAudit';
-    description: 'An audit record tracking carbon emissions and energy consumption across cargo handling operations.';
+    description: 'An emissions audit record capturing carbon intensity metrics for terminal operations during a defined reporting period.';
     displayName: 'Emissions Audit';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,30 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingAudit: $ObjectMetadata.Link<AgvTransfer, false>;
+      craneCycle: $ObjectMetadata.Link<CraneCycle, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'auditId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditId'
+       *   display name: 'AuditClosedAt'
        */
-      auditId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      auditClosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditPassed'
+       *   display name: 'CanonicalTargetId'
        */
-      auditPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +206,9 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnergyConsumedKwh'
+       *   display name: 'EntityId'
        */
-      energyConsumedKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,6 +224,18 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GreenCrossCompliant'
+       */
+      greenCrossCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReportingPeriodEnd'
        */
       reportingPeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -222,15 +248,15 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalCo2Tonnes'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalCo2Tonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransferId'
+       *   display name: 'TotalCo2Tonnes'
        */
-      transferId: $PropertyDef<'string', 'nullable', 'single'>;
+      totalCo2Tonnes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface EmissionsAudit extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmissionsAudit';
     status: 'ACTIVE';
-    titleProperty: 'auditId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const EmissionsAudit = {
   type: 'object',
   apiName: 'EmissionsAudit',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'auditId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmissionsAudit',
